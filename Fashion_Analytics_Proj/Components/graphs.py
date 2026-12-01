@@ -379,4 +379,3 @@ def show_seasonal_trends(filtered_sales: pd.DataFrame):
         "Dataset note: Records span October 2, 2022 through October 1, 2023 (roughly one year, with only 5 records in Oct 2023), "
         "so these charts reflect observed single-year patterns rather than multi-year seasonal trends."
     )
-    )
