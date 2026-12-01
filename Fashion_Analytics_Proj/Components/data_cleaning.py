@@ -1,4 +1,3 @@
-
 import pandas as pd
 
 def add_categories(Retail_sales):
@@ -45,3 +44,5 @@ def add_categories(Retail_sales):
     )
 
     return Retail_sales
+
+print(sorted(Retail_sales['Item Purchased'].dropna().unique()))

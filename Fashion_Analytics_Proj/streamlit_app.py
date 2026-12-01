@@ -91,5 +91,3 @@ st.write(
         Retail_sales['Category'].isna(), 'Item Purchased'
     ].unique()
 )
-
-print(sorted(Retail_sales['Item Purchased'].dropna().unique()))
