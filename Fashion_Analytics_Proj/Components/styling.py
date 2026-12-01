@@ -36,7 +36,7 @@ def apply_styling():
 
         /* Buttons */
         .stButton button {
-            background-color: #513B35;
+            background-color: ##613770;
             color: white;
             border-radius: 8px;
         }
