@@ -2,10 +2,10 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-PRIMARY_COLOR = "#403551"
+PRIMARY_COLOR = "#91570F"
 ACCENT_COLOR = "#62788C"
 SECONDARY_COLOR = "#B58EB4"
-HIGHLIGHT_COLOR = "#55C881"
+HIGHLIGHT_COLOR = "#55C877"
 
 
 def _style_ax(ax, title: str, xlabel: str, ylabel: str):
@@ -326,7 +326,7 @@ def show_seasonal_trends(filtered_sales: pd.DataFrame):
     season_order = ["Winter", "Spring", "Summer", "Fall"]
     cat_season_ct = pd.crosstab(valid_dates["Season"], valid_dates["Category"]).reindex(season_order, fill_value=0)
 
-    palette = ["#513B35", "#8C6D62", "#C87D55", "#6B8E78", "#5B7C99", "#B59B8E", "#9E5A63"]
+    palette = ["#792965", "#C1B288", "#C87D55", "#6B8E78", "#5B7C99", "#B59B8E", "#9E5A63"]
 
     fig, ax = plt.subplots(figsize=(10, 4.8))
     if view_mode == "Purchase Counts (Grouped Bar)":
