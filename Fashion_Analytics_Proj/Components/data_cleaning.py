@@ -57,24 +57,23 @@ def add_categories(Retail_sales: pd.DataFrame) -> pd.DataFrame:
 
 # Define a function to standardize purchase dates and extract month and season info
 def clean_dates(Retail_sales: pd.DataFrame) -> pd.DataFrame:
-    # Convert dates to strings and convert
+    # turn dates to strings and convert
     raw_dates = Retail_sales["Date Purchase"].astype(str).str.strip().str.replace("/", "-", regex=False)
-    # Convert the text dates into real datetime objects using Day-Month-Year format (invalid dates become NaT)
+    # turn text dates into real datetime objects using Day-Month-Year format (invalid dates become NaT)
     Retail_sales["Date Purchase"] = pd.to_datetime(raw_dates, format="%d-%m-%Y", errors="coerce")
 
-    # Extract the Year and Month (like '2023-05') as text so we can group purchases by month on a line chart
+    # extract the Year and Month as text so we can group purchases by month on a line chart
     Retail_sales["Year_Month"] = Retail_sales["Date Purchase"].dt.to_period("M").astype(str)
-    # Extract just the month number (1 = Jan, 12 = Dec) so we can assign seasons
+    # extract just the month number so we can assign seasons
     Retail_sales["Month_Num"] = Retail_sales["Date Purchase"].dt.month
 
-    # Create a lookup dictionary mapping each month number (1-12) to its meteorological season
+    # Create a dictionary mapping each month number to its season
     season_map = {
         12: "Winter", 1: "Winter", 2: "Winter",
         3: "Spring", 4: "Spring", 5: "Spring",
         6: "Summer", 7: "Summer", 8: "Summer",
         9: "Fall", 10: "Fall", 11: "Fall"
     }
-    # Map the month numbers to season names and store them in a new 'Season' column
+    # map the month numbers to season names and store them in a new column
     Retail_sales["Season"] = Retail_sales["Month_Num"].map(season_map)
-    # Return the DataFrame with the cleaned dates and new time columns
     return Retail_sales

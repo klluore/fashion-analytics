@@ -299,12 +299,6 @@ def show_customer_analysis(filtered_sales: pd.DataFrame):
     # Metric 4: Same-day multi-item purchase count
     m4.metric("Same-Day Multi-Item Orders", f"{same_day_repeat}")
 
-    # Explain why repeated Customer IDs are normal repeat customers rather than data errors
-    st.caption(
-        "Repeated Customer Reference IDs represent repeat shoppers rather than data errors. "
-        "Exact duplicate checks verify whether identical rows exist across all columns."
-    )
-
     # Add a slider letting users choose whether to show the Top 5, 10, 15, 20, or 25 customers
     top_n = st.slider("Number of Top Customers to Display", min_value=5, max_value=25, value=10)
 
@@ -466,6 +460,5 @@ def show_seasonal_trends(filtered_sales: pd.DataFrame):
         st.dataframe(cat_season_ct, use_container_width=True)
 
     st.caption(
-        "Dataset note: Records span October 2, 2022 through October 1, 2023 (roughly one year, with only 5 records in Oct 2023), "
-        "so these charts reflect observed single-year patterns rather than multi-year seasonal trends."
+        "Dataset note: Records span October 2, 2022 through October 1, 2023"
     )
