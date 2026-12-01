@@ -2,10 +2,10 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-PRIMARY_COLOR = "#513B35"
-ACCENT_COLOR = "#8C6D62"
-SECONDARY_COLOR = "#B59B8E"
-HIGHLIGHT_COLOR = "#C87D55"
+PRIMARY_COLOR = "#403551"
+ACCENT_COLOR = "#62788C"
+SECONDARY_COLOR = "#B58EB4"
+HIGHLIGHT_COLOR = "#55C881"
 
 
 def _style_ax(ax, title: str, xlabel: str, ylabel: str):
