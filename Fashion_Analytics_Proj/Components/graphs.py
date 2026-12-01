@@ -318,7 +318,7 @@ def show_seasonal_trends(filtered_sales: pd.DataFrame):
         st.pyplot(fig)
         plt.close(fig)
 
-    # D2: Comparison between seasons
+    # D2: Overall comparison between seasons
     with col2:
         season_order = ["Winter", "Spring", "Summer", "Fall"]
         season_counts = (
@@ -327,7 +327,11 @@ def show_seasonal_trends(filtered_sales: pd.DataFrame):
             .reindex(season_order, fill_value=0)
         )
         fig, ax = plt.subplots(figsize=(5.5, 4.5))
-        bars = ax.bar(season_counts.index, season_counts.values, color=[ACCENT_COLOR, SECONDARY_COLOR, HIGHLIGHT_COLOR, PRIMARY_COLOR])
+        bars = ax.bar(
+            season_counts.index,
+            season_counts.values,
+            color=[ACCENT_COLOR, SECONDARY_COLOR, HIGHLIGHT_COLOR, PRIMARY_COLOR]
+        )
         _style_ax(ax, "Observed Purchases by Season", "Season", "Number of Purchases")
         ax.bar_label(bars, padding=3)
         ax.set_ylim(0, season_counts.max() * 1.15)
@@ -335,7 +339,44 @@ def show_seasonal_trends(filtered_sales: pd.DataFrame):
         st.pyplot(fig)
         plt.close(fig)
 
+    st.divider()
+
+    # D3: Seasonal breakdown by Product Category
+    st.markdown("#### Product Category Breakdown Across Seasons")
+    view_mode = st.radio(
+        "Display metric:",
+        ["Purchase Counts (Grouped Bar)", "Category Share % (Stacked Bar)"],
+        horizontal=True
+    )
+
+    season_order = ["Winter", "Spring", "Summer", "Fall"]
+    cat_season_ct = pd.crosstab(valid_dates["Season"], valid_dates["Category"]).reindex(season_order, fill_value=0)
+
+    palette = ["#513B35", "#8C6D62", "#C87D55", "#6B8E78", "#5B7C99", "#B59B8E", "#9E5A63"]
+
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    if view_mode == "Purchase Counts (Grouped Bar)":
+        cat_season_ct.plot(kind="bar", ax=ax, color=palette[:len(cat_season_ct.columns)], width=0.82)
+        _style_ax(ax, "Observed Purchases by Season and Product Category", "Season", "Number of Purchases")
+        ax.set_ylim(0, cat_season_ct.values.max() * 1.18)
+    else:
+        row_totals = cat_season_ct.sum(axis=1).replace(0, 1)
+        cat_season_pct = cat_season_ct.div(row_totals, axis=0) * 100
+        cat_season_pct.plot(kind="bar", stacked=True, ax=ax, color=palette[:len(cat_season_pct.columns)], width=0.62)
+        _style_ax(ax, "Category Share (%) Within Each Season", "Season", "Percentage of Season Purchases (%)")
+        ax.set_ylim(0, 105)
+
+    plt.xticks(rotation=0)
+    ax.legend(title="Category", bbox_to_anchor=(1.01, 1), loc="upper left", frameon=False)
+    fig.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
+
+    with st.expander("View Season vs. Category Cross-Tabulation"):
+        st.dataframe(cat_season_ct, use_container_width=True)
+
     st.caption(
         "Dataset note: Records span October 2, 2022 through October 1, 2023 (roughly one year, with only 5 records in Oct 2023), "
         "so these charts reflect observed single-year patterns rather than multi-year seasonal trends."
+    )
     )
