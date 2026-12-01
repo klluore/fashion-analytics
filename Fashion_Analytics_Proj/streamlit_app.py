@@ -73,3 +73,23 @@ with fashion:
 with transactions:
     st.subheader("Filtered Sales Transactions")
     st.dataframe(filtered_sales, use_container_width=True)
+
+from Components.data_cleaning import add_categories
+
+Retail_sales = add_categories(Retail_sales)
+
+st.write("Items and their assigned categories:")
+
+st.dataframe(
+    Retail_sales[['Item Purchased', 'Category']].drop_duplicates()
+)
+
+st.write("Items missing a category:")
+
+st.write(
+    Retail_sales.loc[
+        Retail_sales['Category'].isna(), 'Item Purchased'
+    ].unique()
+)
+
+print(sorted(Retail_sales['Item Purchased'].dropna().unique()))
