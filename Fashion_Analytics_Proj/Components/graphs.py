@@ -261,32 +261,6 @@ def show_customer_analysis(filtered_sales: pd.DataFrame):
         st.pyplot(fig)
         plt.close(fig)
 
-    # C3: Distribution of transactions per customer
-    fig, ax = plt.subplots(figsize=(10, 3.5))
-    freq_dist = cust_df["Transactions"].value_counts().sort_index()
-    bars = ax.bar(freq_dist.index.astype(str), freq_dist.values, color=ACCENT_COLOR)
-    _style_ax(
-        ax,
-        "How Many Transactions Each Customer Made (Frequency Distribution)",
-        "Transactions per Customer",
-        "Number of Customers"
-    )
-    ax.bar_label(bars, padding=2, fontsize=8)
-    fig.tight_layout()
-    st.pyplot(fig)
-    plt.close(fig)
-
-    with st.expander("View Full Customer Leaderboard (Total & Average Spend)"):
-        st.dataframe(
-            cust_df.sort_values("Transactions", ascending=False).style.format({
-                "Total_Spend": "${:,.2f}",
-                "Avg_Spend": "${:,.2f}",
-                "Avg_Rating": "{:.2f}"
-            }),
-            use_container_width=True
-        )
-
-
 # SECTION D: Observed Monthly & Seasonal Patterns
 def show_seasonal_trends(filtered_sales: pd.DataFrame):
     st.subheader("Observed Monthly & Seasonal Purchase Patterns")
