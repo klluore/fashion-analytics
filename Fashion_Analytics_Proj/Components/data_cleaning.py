@@ -1,16 +1,13 @@
-# Import pandas so we can load the CSV file and work with DataFrames (tables)
 import pandas as pd
 
 
 # Define a main function that loads the CSV and runs both cleaning steps in order
 def load_and_clean_data(filepath: str = "Fashion_Retail_Sales.csv") -> pd.DataFrame:
-    # Read the CSV file into a pandas DataFrame called df
     df = pd.read_csv(filepath)
-    # Add the new 'Category' column by grouping the 50 items
+    # Add the new 'Category' column 
     df = add_categories(df)
     # Fix the date format and add 'Year_Month', 'Month_Num', and 'Season' columns
     df = clean_dates(df)
-    # Return the fully cleaned DataFrame back to streamlit_app.py
     return df
 
 
@@ -46,22 +43,21 @@ def add_categories(Retail_sales: pd.DataFrame) -> pd.DataFrame:
         ]
     }
 
-    # Flip the dictionary around so every single item points directly to its category (e.g., {"Hoodie": "Tops"})
+    # flip dictionary so every item points directly to its category 
     item_to_category = {
         item: category
         for category, items in categories.items()
         for item in items
     }
 
-    # Look up each row's 'Item Purchased' in our flipped dictionary and save the result in a new 'Category' column
+    # find the 'Item Purchased' in flipped dictionary and save the result in a new 'Category' column
     Retail_sales["Category"] = Retail_sales["Item Purchased"].map(item_to_category)
-    # Return the updated DataFrame with the new Category column included
     return Retail_sales
 
 
 # Define a function to standardize purchase dates and extract month and season info
 def clean_dates(Retail_sales: pd.DataFrame) -> pd.DataFrame:
-    # Convert dates to strings, remove extra spaces, and replace any '/' with '-' so all dates use hyphens
+    # Convert dates to strings and convert
     raw_dates = Retail_sales["Date Purchase"].astype(str).str.strip().str.replace("/", "-", regex=False)
     # Convert the text dates into real datetime objects using Day-Month-Year format (invalid dates become NaT)
     Retail_sales["Date Purchase"] = pd.to_datetime(raw_dates, format="%d-%m-%Y", errors="coerce")
